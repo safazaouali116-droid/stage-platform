@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Offre de Stage</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h4 class="mb-0" th:text="${offer.id != null} ? 'Modifier Offre' : 'Nouvelle Offre de Stage'">
+                            Nouvelle Offre
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/company/offers/save}" th:object="${offer}" method="post" class="needs-validation" novalidate>
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Titre du stage *</label>
+                                <input type="text" th:field="*{titre}" class="form-control" required>
+                                <div class="invalid-feedback">Veuillez saisir un titre</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description *</label>
+                                <textarea th:field="*{description}" class="form-control" rows="5" required></textarea>
+                                <div class="invalid-feedback">Veuillez saisir une description</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Compétences requises *</label>
+                                <textarea th:field="*{competencesRequises}" class="form-control" rows="3" required></textarea>
+                                <small class="text-muted">Séparez les compétences par des virgules</small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date de début *</label>
+                                    <input type="date" th:field="*{dateDebut}" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date de fin *</label>
+                                    <input type="date" th:field="*{dateFin}" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Date limite de candidature *</label>
+                                <input type="date" th:field="*{dateLimite}" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" th:field="*{active}" class="form-check-input" id="active">
+                                <label class="form-check-label" for="active">Offre active</label>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a th:href="@{/company/offers}" class="btn btn-secondary">Annuler</a>
+                                <button type="submit" class="btn btn-custom">Publier l'offre</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Validation du formulaire
+        (function() {
+            'use strict';
+            const forms = document.querySelectorAll('.needs-validation');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+
+        // Validation des dates
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const dateDebut = new Date(this.dateDebut.value);
+            const dateFin = new Date(this.dateFin.value);
+            const dateLimite = new Date(this.dateLimite.value);
+
+            if (dateFin <= dateDebut) {
+                alert('La date de fin doit être postérieure à la date de début');
+                e.preventDefault();
+            }
+
+            if (dateLimite > dateDebut) {
+                alert('La date limite doit être antérieure à la date de début');
+                e.preventDefault();
+            }
+        });
+    </script>
+</div>
+</body>
+</html>

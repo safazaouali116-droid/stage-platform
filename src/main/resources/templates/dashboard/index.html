@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Plateforme de Stages</title>
+</head>
+<body>
+<div th:fragment="content">
+    <h1 class="mb-4">Tableau de Bord</h1>
+
+    <!-- Statistiques Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small>Étudiants</small>
+                        <div class="stat-number" th:text="${stats.studentsCount}">0</div>
+                    </div>
+                    <i class="fas fa-users fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small>Entreprises</small>
+                        <div class="stat-number" th:text="${stats.companiesCount}">0</div>
+                    </div>
+                    <i class="fas fa-building fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small>Offres</small>
+                        <div class="stat-number" th:text="${stats.offersCount}">0</div>
+                    </div>
+                    <i class="fas fa-briefcase fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <small>Candidatures</small>
+                        <div class="stat-number" th:text="${stats.applicationsCount}">0</div>
+                    </div>
+                    <i class="fas fa-file-alt fa-3x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Candidatures par mois</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="applicationsChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Stages par spécialité</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="specialtiesChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Répartition par secteur</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="sectorsChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Taux d'acceptation</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="acceptanceChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener('DOMContentLoaded', function() {
+        // Graphique des candidatures par mois
+        const ctx1 = document.getElementById('applicationsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: /*[[${monthsLabels}]]*/ ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+                datasets: [{
+                    label: 'Candidatures',
+                    data: /*[[${applicationsByMonth}]]*/ [12, 19, 15, 17, 14, 23],
+                    borderColor: '#667eea',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        // Graphique des spécialités
+        const ctx2 = document.getElementById('specialtiesChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: /*[[${specialtiesLabels}]]*/ ['Informatique', 'Marketing', 'Finance', 'RH'],
+                datasets: [{
+                    label: 'Stages par spécialité',
+                    data: /*[[${stagesBySpecialty}]]*/ [42, 23, 18, 12],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.8)',
+                        'rgba(118, 75, 162, 0.8)',
+                        'rgba(255, 99, 132, 0.8)',
+                        'rgba(75, 192, 192, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+    });
+    /*]]>*/
+</script>
+</body>
+</html>
